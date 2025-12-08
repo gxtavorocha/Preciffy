@@ -58,11 +58,17 @@ public class PrecificacaoService {
 
 
 
-
         BigDecimal totalCustosManuais = request.custosManuais()
                 .stream()
-                .map(CustosManuaisRequestDTO::custo)
+                .filter(Objects::nonNull)
+                .map(cm -> cm.valor())
+                .filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+
+
+
+
 
         BigDecimal custoTotal = precoCusto
                 .add(totalCustosFixos)
